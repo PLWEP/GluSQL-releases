@@ -1,15 +1,13 @@
 {
-    "schemaVersion":  1,
-    "updatedAtUtc":  "2026-12-16T04:16:57Z",
-    "latestVersion":  "1.10.4",
-    "minSupportedVersion":  "1.10.2",
-    "deprecatedBelow":  "1.10.4",
-    "blockedVersions":  [
-
-                        ],
-    "sunsetDates":  {
-                        "1.10.2":  "2027-01-15",
-                        "1.10.3":  "2027-01-15"
-                    },
-    "message":  "This GluSql version has reached End-of-Support due to major transaction, UI, and security improvements. Update to the latest version to continue."
+  "schemaVersion": 1,
+  "updatedAtUtc": "2026-12-16T05:00:44Z",
+  "latestVersion": "1.11.0",
+  "minSupportedVersion": "1.10.2",
+  "deprecatedBelow": "1.10.4",
+  "blockedVersions": [],
+  "sunsetDates": {
+    "1.10.2": "2027-01-15",
+    "1.10.3": "2027-01-15"
+  },
+  "message": "This GluSql version has reached End-of-Support due to major transaction, UI, and security improvements. Update to the latest version to continue."
 }
