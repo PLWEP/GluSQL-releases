@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=https://aka.ms/winget-manifest.singleton.1.9.0.schema.json
 PackageIdentifier: PLWEP.GluSql
-PackageVersion: 1.12.0
+PackageVersion: 1.13.0
 PackageLocale: en-US
 Publisher: GluSql Open Source
 PublisherUrl: https://github.com/PLWEP/GluSQL-releases
@@ -21,8 +21,8 @@ Installers:
   - Architecture: x64
     InstallerType: inno
     Scope: user
-    InstallerUrl: https://github.com/PLWEP/GluSQL-releases/releases/download/v1.12.0/GluSql-Setup-v1.12.0-win-x64.exe
-    InstallerSha256: BCFE3C02A22F7FB2FF958E1A42D5EAE0BA9A799CB8368F9596D24E08DF5BEFC0
+    InstallerUrl: https://github.com/PLWEP/GluSQL-releases/releases/download/v1.13.0/GluSql-Setup-v1.13.0-win-x64.exe
+    InstallerSha256: FF7D4CB6BF629E64F88FBB6B01E23F369F2743809B0B70FF334CFF7543105702
     InstallerSwitches:
       Silent: /VERYSILENT /SUPPRESSMSGBOXES /NORESTART
       SilentWithProgress: /SILENT /SUPPRESSMSGBOXES /NORESTART
