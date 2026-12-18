@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.singleton.1.9.0.schema.json
+PackageIdentifier: PLWEP.GluSql
+PackageVersion: 1.14.0
+PackageLocale: en-US
+Publisher: GluSql Open Source
+PublisherUrl: https://github.com/PLWEP/GluSQL-releases
+PublisherSupportUrl: https://github.com/PLWEP/GluSQL-releases/issues
+PackageName: GluSql
+PackageUrl: https://github.com/PLWEP/GluSQL-releases
+License: MIT
+LicenseUrl: https://github.com/PLWEP/GluSQL-releases
+ShortDescription: Native .NET 10 WPF Oracle SQL and PL/SQL IDE with IFS Cloud tooling, Beautifier, and MCP server.
+Tags:
+  - oracle
+  - plsql
+  - sql-ide
+  - ifs-cloud
+  - database
+  - mcp
+Installers:
+  - Architecture: x64
+    InstallerType: inno
+    Scope: user
+    InstallerUrl: https://github.com/PLWEP/GluSQL-releases/releases/download/v1.14.0/GluSql-Setup-v1.14.0-win-x64.exe
+    InstallerSha256: C4F0022E3F7F7EFF6432D5E2F9CF88F256FFB7FE5EE9A51F4653C779FE06A3CF
+    InstallerSwitches:
+      Silent: /VERYSILENT /SUPPRESSMSGBOXES /NORESTART
+      SilentWithProgress: /SILENT /SUPPRESSMSGBOXES /NORESTART
+ManifestType: singleton
+ManifestVersion: 1.9.0
