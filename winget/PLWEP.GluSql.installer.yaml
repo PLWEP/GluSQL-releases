@@ -1,12 +1,12 @@
 # yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.9.0.schema.json
 PackageIdentifier: PLWEP.GluSql
-PackageVersion: 1.16.0
+PackageVersion: 1.17.0
 Installers:
   - Architecture: x64
     InstallerType: inno
     Scope: user
-    InstallerUrl: https://github.com/PLWEP/GluSQL-releases/releases/download/v1.16.0/GluSql-Setup-v1.16.0-win-x64.exe
-    InstallerSha256: 89F1C7B3DCAAB0E1415FB7E0FF5A2F342D8B0FB88E3BBA6A5363252EB3A11F5C
+    InstallerUrl: https://github.com/PLWEP/GluSQL-releases/releases/download/v1.17.0/GluSql-Setup-v1.17.0-win-x64.exe
+    InstallerSha256: 69E7777BCFE76621BFC379004D20A61BDD71A8AA4A04C812C47BE6DDCE9E4131
     InstallerSwitches:
       Silent: /VERYSILENT /SUPPRESSMSGBOXES /NORESTART
       SilentWithProgress: /SILENT /SUPPRESSMSGBOXES /NORESTART
@@ -14,8 +14,8 @@ Installers:
   - Architecture: x64
     InstallerType: inno
     Scope: machine
-    InstallerUrl: https://github.com/PLWEP/GluSQL-releases/releases/download/v1.16.0/GluSql-Setup-v1.16.0-win-x64.exe
-    InstallerSha256: 89F1C7B3DCAAB0E1415FB7E0FF5A2F342D8B0FB88E3BBA6A5363252EB3A11F5C
+    InstallerUrl: https://github.com/PLWEP/GluSQL-releases/releases/download/v1.17.0/GluSql-Setup-v1.17.0-win-x64.exe
+    InstallerSha256: 69E7777BCFE76621BFC379004D20A61BDD71A8AA4A04C812C47BE6DDCE9E4131
     InstallerSwitches:
       Silent: /VERYSILENT /SUPPRESSMSGBOXES /NORESTART
       SilentWithProgress: /SILENT /SUPPRESSMSGBOXES /NORESTART
