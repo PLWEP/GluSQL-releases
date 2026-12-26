@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.9.0.schema.json
 PackageIdentifier: PLWEP.GluSql
-PackageVersion: 1.16.0
+PackageVersion: 1.17.0
 PackageLocale: en-US
 Publisher: GluSql Open Source
 PublisherUrl: https://github.com/PLWEP/GluSQL-releases
