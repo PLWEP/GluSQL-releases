@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.9.0.schema.json
+PackageIdentifier: PLWEP.GluSql
+PackageVersion: 1.18.0
+Installers:
+  - Architecture: x64
+    InstallerType: inno
+    Scope: user
+    InstallerUrl: https://github.com/PLWEP/GluSQL-releases/releases/download/v1.18.0/GluSql-Setup-v1.18.0-win-x64.exe
+    InstallerSha256: 2405C1AA91CBA8D49A14E8B5DCFE3CA95F5654CA8BACD507B9FBA03034D14C81
+    InstallerSwitches:
+      Silent: /VERYSILENT /SUPPRESSMSGBOXES /NORESTART
+      SilentWithProgress: /SILENT /SUPPRESSMSGBOXES /NORESTART
+      Custom: /CURRENTUSER
+  - Architecture: x64
+    InstallerType: inno
+    Scope: machine
+    InstallerUrl: https://github.com/PLWEP/GluSQL-releases/releases/download/v1.18.0/GluSql-Setup-v1.18.0-win-x64.exe
+    InstallerSha256: 2405C1AA91CBA8D49A14E8B5DCFE3CA95F5654CA8BACD507B9FBA03034D14C81
+    InstallerSwitches:
+      Silent: /VERYSILENT /SUPPRESSMSGBOXES /NORESTART
+      SilentWithProgress: /SILENT /SUPPRESSMSGBOXES /NORESTART
+      Custom: /ALLUSERS
+ManifestType: installer
+ManifestVersion: 1.9.0
