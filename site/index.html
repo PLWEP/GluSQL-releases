@@ -70,9 +70,9 @@
             <div class="ide-titlebar">
               <div class="ide-title-left">
                 <img src="./assets/glusql.svg" alt="" width="16" height="16" />
-                <span>GluSql — [EEL-UAT]</span>
+                <span>GluSql — [ORCL-UAT]</span>
               </div>
-              <span class="mono">IFSAPP · 14 ms</span>
+              <span class="mono">APP_USER · 14 ms</span>
             </div>
 
             <div class="ide-tabs" role="tablist" aria-label="Workbench preview tabs">
@@ -87,36 +87,36 @@
                 <aside class="ide-sidebar">
                   <div class="ide-side-hdr" data-i18n="sideConn">Connections</div>
                   <div class="conn-item active">
-                    <span class="conn-left"><span class="dot dot-ok"></span>EEL-UAT</span>
+                    <span class="conn-left"><span class="dot dot-ok"></span>ORCL-UAT</span>
                     <span class="pill-ro">MCP</span>
                   </div>
                   <div class="conn-item">
-                    <span class="conn-left"><span class="dot dot-ok"></span>EEL-DEV</span>
+                    <span class="conn-left"><span class="dot dot-ok"></span>ORCL-DEV</span>
                     <span class="pill-ro">MCP</span>
                   </div>
                   <div class="conn-item">
-                    <span class="conn-left"><span class="dot dot-ro"></span>EEL-PROD</span>
+                    <span class="conn-left"><span class="dot dot-ro"></span>ORCL-PROD</span>
                     <span class="pill-ro">RO</span>
                   </div>
                 </aside>
                 <div class="ide-main">
                   <div class="code-view mono">
                     <div><span class="ln">1</span><span class="cmt">-- Dedicated session per SQL window</span></div>
-                    <div><span class="ln">2</span><span class="kw">SELECT</span> t.order_no, t.contract,</div>
-                    <div><span class="ln">3</span>       <span class="fn">ifsapp.customer_info_api.get_name</span>(t.customer_no) <span class="kw">AS</span> customer,</div>
-                    <div><span class="ln">4</span>       t.rowstate</div>
-                    <div><span class="ln">5</span>  <span class="kw">FROM</span> ifsapp.customer_order_tab t</div>
-                    <div><span class="ln">6</span> <span class="kw">WHERE</span> t.contract = <span class="str">'EEL1'</span> <span class="kw">AND</span> <span class="kw">ROWNUM</span> &lt;= <span class="num">25</span>;</div>
+                    <div><span class="ln">2</span><span class="kw">SELECT</span> t.order_no, t.region_code,</div>
+                    <div><span class="ln">3</span>       <span class="fn">app_user.customer_pkg.get_name</span>(t.customer_id) <span class="kw">AS</span> customer,</div>
+                    <div><span class="ln">4</span>       t.status</div>
+                    <div><span class="ln">5</span>  <span class="kw">FROM</span> app_user.sales_orders t</div>
+                    <div><span class="ln">6</span> <span class="kw">WHERE</span> t.region_code = <span class="str">'US-EAST'</span> <span class="kw">AND</span> <span class="kw">ROWNUM</span> &lt;= <span class="num">25</span>;</div>
                   </div>
                   <div class="grid-wrap">
                     <table class="mini-table mono">
                       <thead>
-                        <tr><th>ORDER_NO</th><th>CONTRACT</th><th>CUSTOMER</th><th>ROWSTATE</th></tr>
+                        <tr><th>ORDER_NO</th><th>REGION_CODE</th><th>CUSTOMER</th><th>STATUS</th></tr>
                       </thead>
                       <tbody>
-                        <tr><td>A10492</td><td>EEL1</td><td>PT Nusantara Logistik</td><td>Released</td></tr>
-                        <tr><td>A10493</td><td>EEL1</td><td>CV Mitra Sejahtera</td><td>Invoiced</td></tr>
-                        <tr><td>A10494</td><td>EEL1</td><td>PT Surya Mandiri</td><td>Planned</td></tr>
+                        <tr><td>A10492</td><td>US-EAST</td><td>Northwind Trading</td><td>Released</td></tr>
+                        <tr><td>A10493</td><td>US-EAST</td><td>Acme Logistics</td><td>Invoiced</td></tr>
+                        <tr><td>A10494</td><td>US-EAST</td><td>Summit Supply Co</td><td>Planned</td></tr>
                       </tbody>
                     </table>
                   </div>
@@ -139,9 +139,9 @@
                         <tr><th>INST#</th><th>SID,SERIAL#</th><th>USERNAME</th><th>STATE</th><th>BLOCKER</th></tr>
                       </thead>
                       <tbody>
-                        <tr><td>1</td><td>412,18902</td><td>IFSAPP</td><td>ACTIVE</td><td>—</td></tr>
-                        <tr><td>2</td><td>889,44120</td><td>FIN_BATCH</td><td>WAITING</td><td>1:412</td></tr>
-                        <tr><td>2</td><td>205,9104</td><td>WMS_SVC</td><td>INACTIVE</td><td>—</td></tr>
+                        <tr><td>1</td><td>412,18902</td><td>APP_USER</td><td>ACTIVE</td><td>—</td></tr>
+                        <tr><td>2</td><td>889,44120</td><td>BATCH_SVC</td><td>WAITING</td><td>1:412</td></tr>
+                        <tr><td>2</td><td>205,9104</td><td>REPORT_SVC</td><td>INACTIVE</td><td>—</td></tr>
                       </tbody>
                     </table>
                   </div>
@@ -186,7 +186,7 @@
     <section class="section" id="capabilities">
       <div class="container">
         <div class="section-hdr reveal">
-          <h2 data-i18n="capHeading">Built for daily Oracle &amp; IFS Cloud engineering</h2>
+          <h2 data-i18n="capHeading">Built for daily Oracle &amp; Enterprise ERP engineering</h2>
           <p data-i18n="capSub">Focused desktop ergonomics without JVM bloat or hidden background state.</p>
         </div>
 
