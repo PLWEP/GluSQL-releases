@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GluSql — Native Oracle &amp; PL/SQL Workbench for Windows</title>
+  <meta name="description" content="Native .NET 10 WPF Oracle &amp; PL/SQL IDE with isolated per-tab sessions, built-in headless MCP server, RAC support, and enterprise policy controls." />
+  <link rel="icon" type="image/svg+xml" href="./assets/glusql.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#overview">
+        <img src="./assets/glusql.svg" alt="GluSql logo" width="26" height="26" />
+        <span>GluSql</span>
+        <span class="brand-ver mono" id="nav-version">v1.18.0</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#overview" data-i18n="navOverview">Overview</a>
+        <a href="#capabilities" data-i18n="navCapabilities">Capabilities</a>
+        <a href="#downloads" data-i18n="navDownloads">Downloads</a>
+        <a href="#enterprise" data-i18n="navEnterprise">Enterprise IT</a>
+      </nav>
+
+      <div class="top-actions">
+        <button class="btn seg-btn" id="lang-toggle" type="button" aria-label="Switch language">ID</button>
+        <button class="btn seg-btn" id="theme-toggle" type="button" aria-label="Toggle theme">Dark</button>
+        <a class="btn btn-primary" href="#downloads" data-i18n="navCta">Download</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero + Interactive Preview -->
+    <section class="hero" id="overview">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow" data-i18n="heroEyebrow">OPEN-SOURCE · .NET 10 WPF · WINDOWS X64</span>
+          <h1 data-i18n="heroTitle">Native Oracle &amp; PL/SQL workbench built for speed and safety.</h1>
+          <p class="hero-sub" data-i18n="heroSub">
+            Run isolated per-tab Oracle sessions, inspect RAC locks, query local files with DuckDB, and expose authorized read-only schemas to AI clients via native GluSql.exe --mcp.
+          </p>
+
+          <div class="hero-ctas">
+            <a class="btn btn-primary btn-lg" id="hero-installer-btn" href="https://github.com/PLWEP/GluSQL-releases/releases/download/v1.18.0/GluSql-Setup-v1.18.0-win-x64.exe">
+              <span data-i18n="ctaInstaller">Download Installer</span>
+              <span class="mono" id="hero-installer-ver">v1.18.0</span>
+            </a>
+            <a class="btn btn-lg" id="hero-zip-btn" href="https://github.com/PLWEP/GluSQL-releases/releases/download/v1.18.0/GluSql-v1.18.0-win-x64.zip" data-i18n="ctaPortable">
+              Portable ZIP
+            </a>
+          </div>
+
+          <div class="hero-meta" id="hero-meta" data-i18n="heroMeta">
+            Windows 10/11 (x64) · Self-contained binary · Signed release manifest &amp; SBOM
+          </div>
+
+          <div class="cmd-bar">
+            <code class="mono" id="winget-cmd">winget install PLWEP.GluSql</code>
+            <button class="btn seg-btn" type="button" data-copy="winget-cmd" data-i18n="copyBtn">Copy</button>
+          </div>
+        </div>
+
+        <div class="preview-stage" id="preview-stage">
+          <div class="ide-frame">
+            <div class="ide-titlebar">
+              <div class="ide-title-left">
+                <img src="./assets/glusql.svg" alt="" width="16" height="16" />
+                <span>GluSql — [EEL-UAT]</span>
+              </div>
+              <span class="mono">IFSAPP · 14 ms</span>
+            </div>
+
+            <div class="ide-tabs" role="tablist" aria-label="Workbench preview tabs">
+              <button class="ide-tab active" type="button" role="tab" aria-selected="true" data-preview-tab="sql" data-i18n="tabSql">SQL Workbench</button>
+              <button class="ide-tab" type="button" role="tab" aria-selected="false" data-preview-tab="rac" data-i18n="tabRac">RAC Sessions</button>
+              <button class="ide-tab" type="button" role="tab" aria-selected="false" data-preview-tab="mcp" data-i18n="tabMcp">MCP Hub</button>
+            </div>
+
+            <!-- Preview Panel 1: SQL Workbench -->
+            <div class="ide-panel active" data-preview-panel="sql">
+              <div class="ide-body">
+                <aside class="ide-sidebar">
+                  <div class="ide-side-hdr" data-i18n="sideConn">Connections</div>
+                  <div class="conn-item active">
+                    <span class="conn-left"><span class="dot dot-ok"></span>EEL-UAT</span>
+                    <span class="pill-ro">MCP</span>
+                  </div>
+                  <div class="conn-item">
+                    <span class="conn-left"><span class="dot dot-ok"></span>EEL-DEV</span>
+                    <span class="pill-ro">MCP</span>
+                  </div>
+                  <div class="conn-item">
+                    <span class="conn-left"><span class="dot dot-ro"></span>EEL-PROD</span>
+                    <span class="pill-ro">RO</span>
+                  </div>
+                </aside>
+                <div class="ide-main">
+                  <div class="code-view mono">
+                    <div><span class="ln">1</span><span class="cmt">-- Dedicated session per SQL window</span></div>
+                    <div><span class="ln">2</span><span class="kw">SELECT</span> t.order_no, t.contract,</div>
+                    <div><span class="ln">3</span>       <span class="fn">ifsapp.customer_info_api.get_name</span>(t.customer_no) <span class="kw">AS</span> customer,</div>
+                    <div><span class="ln">4</span>       t.rowstate</div>
+                    <div><span class="ln">5</span>  <span class="kw">FROM</span> ifsapp.customer_order_tab t</div>
+                    <div><span class="ln">6</span> <span class="kw">WHERE</span> t.contract = <span class="str">'EEL1'</span> <span class="kw">AND</span> <span class="kw">ROWNUM</span> &lt;= <span class="num">25</span>;</div>
+                  </div>
+                  <div class="grid-wrap">
+                    <table class="mini-table mono">
+                      <thead>
+                        <tr><th>ORDER_NO</th><th>CONTRACT</th><th>CUSTOMER</th><th>ROWSTATE</th></tr>
+                      </thead>
+                      <tbody>
+                        <tr><td>A10492</td><td>EEL1</td><td>PT Nusantara Logistik</td><td>Released</td></tr>
+                        <tr><td>A10493</td><td>EEL1</td><td>CV Mitra Sejahtera</td><td>Invoiced</td></tr>
+                        <tr><td>A10494</td><td>EEL1</td><td>PT Surya Mandiri</td><td>Planned</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Preview Panel 2: RAC Sessions -->
+            <div class="ide-panel" data-preview-panel="rac">
+              <div class="ide-body">
+                <aside class="ide-sidebar">
+                  <div class="ide-side-hdr">Cluster Scope</div>
+                  <div class="conn-item active"><span class="conn-left"><span class="dot dot-ok"></span>GV$SESSION (All)</span></div>
+                  <div class="conn-item"><span class="conn-left"><span class="dot dot-ro"></span>Blocking Locks</span></div>
+                </aside>
+                <div class="ide-main">
+                  <div class="grid-wrap">
+                    <table class="mini-table mono">
+                      <thead>
+                        <tr><th>INST#</th><th>SID,SERIAL#</th><th>USERNAME</th><th>STATE</th><th>BLOCKER</th></tr>
+                      </thead>
+                      <tbody>
+                        <tr><td>1</td><td>412,18902</td><td>IFSAPP</td><td>ACTIVE</td><td>—</td></tr>
+                        <tr><td>2</td><td>889,44120</td><td>FIN_BATCH</td><td>WAITING</td><td>1:412</td></tr>
+                        <tr><td>2</td><td>205,9104</td><td>WMS_SVC</td><td>INACTIVE</td><td>—</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Preview Panel 3: MCP Hub -->
+            <div class="ide-panel" data-preview-panel="mcp">
+              <div class="ide-body">
+                <aside class="ide-sidebar">
+                  <div class="ide-side-hdr">Native Stdio MCP</div>
+                  <div class="conn-item active"><span class="conn-left"><span class="dot dot-ok"></span>GluSql.exe --mcp</span></div>
+                  <div class="conn-item"><span class="conn-left"><span class="dot dot-ok"></span>Setup &amp; AI Prompt</span></div>
+                </aside>
+                <div class="ide-main">
+                  <div class="code-view mono">
+                    <div><span class="cmt">// Antigravity / Claude / Cursor mcp_config.json</span></div>
+                    <div>{</div>
+                    <div>  <span class="str">"mcpServers"</span>: {</div>
+                    <div>    <span class="str">"glusql"</span>: {</div>
+                    <div>      <span class="str">"command"</span>: <span class="str">"GluSql.exe"</span>,</div>
+                    <div>      <span class="str">"args"</span>: [<span class="str">"--mcp"</span>]</div>
+                    <div>    }</div>
+                    <div>  }</div>
+                    <div>}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="ide-statusbar">
+              <span data-i18n="statusText">Isolated Tab Sessions · Zero Cross-Tab Impersonation Leaks</span>
+              <span class="mono">x64 · Native</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Capabilities (Asymmetric Hierarchy) -->
+    <section class="section" id="capabilities">
+      <div class="container">
+        <div class="section-hdr reveal">
+          <h2 data-i18n="capHeading">Built for daily Oracle &amp; IFS Cloud engineering</h2>
+          <p data-i18n="capSub">Focused desktop ergonomics without JVM bloat or hidden background state.</p>
+        </div>
+
+        <div class="flagship-block reveal">
+          <div>
+            <h3 data-i18n="flagTitle">Dedicated Multi-Session SQL &amp; PL/SQL Workbench</h3>
+            <p data-i18n="flagDesc">
+              Each SQL window owns an isolated Oracle physical session. Run session impersonation, test uncommitted transactions, stream large result sets, and recover open tabs after unexpected shutdowns.
+            </p>
+          </div>
+          <ul class="spec-list">
+            <li data-i18n="spec1">Per-tab physical session isolation</li>
+            <li data-i18n="spec2">PL/SQL &amp; CASE/DECODE beautifier</li>
+            <li data-i18n="spec3">ROWID-verified live grid editing</li>
+            <li data-i18n="spec4">Streaming CSV &amp; XLSX export</li>
+          </ul>
+        </div>
+
+        <div class="cap-rows">
+          <div class="cap-row reveal">
+            <div>
+              <h3 data-i18n="cap1Title">Native Headless MCP Server</h3>
+              <small class="mono">GluSql.exe --mcp</small>
+            </div>
+            <p data-i18n="cap1Desc">
+              Built directly into the executable with sub-60ms cold start and zero Node.js dependency. Includes strict MCP read-only enforcement, an activity log inspector, and a one-click AI auto-setup prompt.
+            </p>
+          </div>
+
+          <div class="cap-row reveal">
+            <div>
+              <h3 data-i18n="cap2Title">Oracle RAC, EBR &amp; Enterprise Policy</h3>
+              <small class="mono">GV$SESSION · HKLM GPO</small>
+            </div>
+            <p data-i18n="cap2Desc">
+              Inspect multi-node RAC sessions and cross-node killers, connect with mTLS wallets, external Kerberos auth, or EBR editions, and lock down Read-Only, Proxy, Mirror, and MCP rules via Windows GPO.
+            </p>
+          </div>
+
+          <div class="cap-row reveal">
+            <div>
+              <h3 data-i18n="cap3Title">Offline FTS5 Search &amp; Local DuckDB</h3>
+              <small class="mono">SQLite WAL · DuckDB</small>
+            </div>
+            <p data-i18n="cap3Desc">
+              Search cached Oracle object definitions offline with FTS5 and run cross-database or CSV/Excel joins locally in DuckDB without moving data off your workstation.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Downloads & Version Archive -->
+    <section class="section section-alt" id="downloads">
+      <div class="container">
+        <div class="section-hdr reveal">
+          <h2 data-i18n="dlHeading">Downloads &amp; Version History</h2>
+          <p data-i18n="dlSub">Always synced with official GitHub Releases and the active support policy.</p>
+        </div>
+
+        <div class="latest-box reveal">
+          <div class="latest-info">
+            <h3 id="latest-title">GluSql v1.18.0</h3>
+            <p id="latest-meta" data-i18n="latestLoading">Fetching latest release metadata from GitHub...</p>
+          </div>
+          <div class="latest-btns">
+            <a class="btn btn-primary" id="dl-exe-btn" href="https://github.com/PLWEP/GluSQL-releases/releases/download/v1.18.0/GluSql-Setup-v1.18.0-win-x64.exe" data-i18n="dlExe">Installer (.exe)</a>
+            <a class="btn" id="dl-zip-btn" href="https://github.com/PLWEP/GluSQL-releases/releases/download/v1.18.0/GluSql-v1.18.0-win-x64.zip" data-i18n="dlZip">Portable (.zip)</a>
+            <a class="btn" id="dl-notes-btn" href="https://github.com/PLWEP/GluSQL-releases/releases" target="_blank" rel="noopener noreferrer" data-i18n="dlAll">All Releases</a>
+          </div>
+        </div>
+
+        <div class="table-card reveal">
+          <table class="ver-table">
+            <thead>
+              <tr>
+                <th data-i18n="colVer">Version</th>
+                <th data-i18n="colStatus">Support Status</th>
+                <th data-i18n="colDate">Published</th>
+                <th data-i18n="colDownloads">Artifacts</th>
+              </tr>
+            </thead>
+            <tbody id="releases-tbody">
+              <tr>
+                <td class="mono"><strong>v1.18.0</strong></td>
+                <td><span class="status-badge st-latest">Latest</span></td>
+                <td>2026-12-27</td>
+                <td>
+                  <div class="dl-links">
+                    <a href="https://github.com/PLWEP/GluSQL-releases/releases/download/v1.18.0/GluSql-Setup-v1.18.0-win-x64.exe">Setup .exe</a>
+                    <a href="https://github.com/PLWEP/GluSQL-releases/releases/download/v1.18.0/GluSql-v1.18.0-win-x64.zip">Portable .zip</a>
+                    <a href="https://github.com/PLWEP/GluSQL-releases/releases/download/v1.18.0/GluSql-v1.18.0-sbom.cdx.json">SBOM</a>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Enterprise IT Deployment -->
+    <section class="section" id="enterprise">
+      <div class="container ent-grid">
+        <div class="reveal">
+          <div class="section-hdr">
+            <h2 data-i18n="entHeading">Enterprise IT &amp; Silent Deployment</h2>
+            <p data-i18n="entSub">
+              Deploy per-user without Local Admin or machine-wide via Intune and SCCM. Enforce security guardrails directly during installation or via GPO.
+            </p>
+          </div>
+          <ul class="spec-list">
+            <li data-i18n="ent1">Per-user or /ALLUSERS silent install</li>
+            <li data-i18n="ent2">Optional PATH &amp; MCP server toggle</li>
+            <li data-i18n="ent3">HKLM GPO &amp; ProgramData JSON policy</li>
+            <li data-i18n="ent4">Clean uninstall with /PURGEDATA</li>
+          </ul>
+        </div>
+
+        <div class="code-card reveal">
+          <div class="code-card-hdr">
+            <span data-i18n="entCmdTitle">Silent Intune / SCCM Deployment</span>
+            <button class="btn seg-btn" type="button" data-copy="intune-cmd" data-i18n="copyBtn">Copy</button>
+          </div>
+          <pre class="mono" id="intune-cmd">GluSql-Setup-v1.18.0-win-x64.exe /ALLUSERS /VERYSILENT /NORESTART ^
+  /TASKS="assocsql,addtopath" ^
+  /FORCEREADONLY=1 /DISABLEGITHUB=1 /DISABLEUPDATER=1 ^
+  /MIRROR="https://releases.corp.example/glusql"</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span data-i18n="footerCopy">GluSql Open Source — Native Oracle &amp; PL/SQL IDE for Windows.</span>
+      <div class="footer-links">
+        <a href="https://github.com/PLWEP/GluSQL-releases/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+        <a href="https://github.com/PLWEP/GluSQL-releases/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+        <a href="./release-policy.json" target="_blank" rel="noopener noreferrer">release-policy.json</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
