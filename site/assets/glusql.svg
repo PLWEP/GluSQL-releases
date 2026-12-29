@@ -1,16 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" fill="none">
-  <rect x="8" y="8" width="240" height="240" rx="56" ry="56"
-        fill="#0F172A" stroke="#334155" stroke-width="8" stroke-linejoin="round" />
-  <line x1="56" y1="86" x2="36" y2="68"
-        stroke="#60A5FA" stroke-width="9" stroke-linecap="round" />
-  <polygon points="128,44 200,86 200,170 128,212 56,170 56,86"
-           stroke="#38BDF8" stroke-width="12" stroke-linejoin="round" />
-  <ellipse cx="128" cy="100" rx="38" ry="14.4"
-           stroke="#F8FAFC" stroke-width="11" />
-  <path d="M 90,100 L 90,156 A 38,14.4 0 0,0 166,156 L 166,100"
-        stroke="#F8FAFC" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
-  <path d="M 90,128 A 38,14.4 0 0,0 166,128"
-        stroke="#93C5FD" stroke-width="9" stroke-linecap="round" />
-  <circle cx="200" cy="86" r="19"
-          fill="#2F67D8" stroke="#F8FAFC" stroke-width="9" />
+  <defs>
+    <linearGradient id="hexGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2F7CF6" />
+      <stop offset="100%" stop-color="#0F4CC2" />
+    </linearGradient>
+  </defs>
+
+  <!-- Solid Cobalt Fluent Glucose Hexagon -->
+  <polygon points="128,16 226,72 226,184 128,240 30,184 30,72"
+           fill="url(#hexGrad)" stroke="#1B5FD9" stroke-width="14" stroke-linejoin="round" />
+
+  <!-- Subtle top-edge highlight -->
+  <polyline points="42,78 128,30 214,78"
+            stroke="#60A5FA" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Bold Solid White 3-Tier SQL Cylinder -->
+  <ellipse cx="128" cy="86" rx="46" ry="15" fill="#DBEAFE" />
+  <path d="M 82,101 L 82,127 A 46,15 0 0,0 174,127 L 174,101 A 46,15 0 0,1 82,101 Z" fill="#FFFFFF" />
+  <path d="M 82,141 L 82,167 A 46,15 0 0,0 174,167 L 174,141 A 46,15 0 0,1 82,141 Z" fill="#FFFFFF" />
+
+  <!-- Solid Cyan Oxygen Heteroatom Dot -->
+  <circle cx="194" cy="86" r="16" fill="#38BDF8" stroke="#FFFFFF" stroke-width="4" />
 </svg>
